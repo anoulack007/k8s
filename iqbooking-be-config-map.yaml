@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: iqbooking-be-secret
+  namespace: iqbooking
+type: Opaque
+stringData:
+  ACCESS_TOKEN_SECRET: "jfksdfkl"
+  REFRESH_TOKEN_SECRET: "gjkjlfgds"
+  MONGO_URI: "mongodb+srv://silver:silver95446605@silver.1gluft8.mongodb.net/IQBOOKING?"
+  CLOUDINARY_API_KEY: "277949651411234"
+  CLOUDINARY_API_SECRET: "IJHxK7mlSLRpuEvND8QHRDrzwPo"
+  CLOUDINARY_CLOUD_NAME: "de4xnkyi5"
+  CLOUDINARY_URL: "cloudinary://277949651411234:IJHxK7mlSLRpuEvND8QHRDrzwPo@de4xnkyi5"
+  API_PORT: "3030"

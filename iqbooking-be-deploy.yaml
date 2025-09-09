@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iqbooking-be
+  namespace: iqbooking
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: iqbooking-be
+  template:
+    metadata:
+      labels:
+        app: iqbooking-be
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 2000
+      containers:
+        - name: iqbooking-be
+          image: anoulack1900/iqbooking:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3030
+          envFrom:
+            - secretRef:
+                name: iqbooking-be-secret
+          livenessProbe:
+            tcpSocket:
+              port: 3030
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          env:
+            - name: NPM_CONFIG_CACHE
+              value: /tmp/.npm
+            - name: TMPDIR
+              value: /tmp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

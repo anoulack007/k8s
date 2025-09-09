@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: iqbooking-be-svc
+  namespace: iqbooking
+spec:
+  selector:
+    app: iqbooking-be
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3030
+  type: ClusterIP
